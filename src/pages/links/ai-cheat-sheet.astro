@@ -99,7 +99,7 @@ import { CHEAT_SHEET_PDF_HREF } from '../../consts';
 		color: var(--text-primary);
 		border: 1px solid var(--border);
 	}
-	.cheat-sheet section {
+	.cheat-sheet > section {
 		padding: 0 0 2rem;
 	}
 	.cheat-sheet h2 {
@@ -111,7 +111,7 @@ import { CHEAT_SHEET_PDF_HREF } from '../../consts';
 		gap: 0.85rem;
 		margin-bottom: 2.25rem;
 	}
-	.concept-card {
+	.cheat-sheet .concept-card {
 		padding: 1rem 1.1rem;
 		border: 1px solid var(--border);
 		border-radius: var(--radius-sm);
@@ -163,7 +163,7 @@ import { CHEAT_SHEET_PDF_HREF } from '../../consts';
 	}
 
 	@media print {
-		:global(header),
+		:global(body > header),
 		:global(footer),
 		:global(.skip-link),
 		:global(.scroll-progress-container),
@@ -176,6 +176,24 @@ import { CHEAT_SHEET_PDF_HREF } from '../../consts';
 		.cheat-sheet {
 			width: 100%;
 			padding: 0;
+			color: #1a1c23;
+			background: white;
+		}
+		.cheat-sheet h1,
+		.cheat-sheet h2,
+		.cheat-sheet h3,
+		.cheat-sheet-sub,
+		.concept-card p,
+		.prompt-intro,
+		.prompt-meta,
+		.prompt-list pre,
+		.cheat-sheet-foot {
+			color: #1a1c23 !important;
+		}
+		.concept-card,
+		.prompt-list pre {
+			border-color: #d9d3cb !important;
+			background: white !important;
 		}
 		.concept-grid {
 			grid-template-columns: 1fr 1fr;

@@ -25,6 +25,9 @@ test('Nitrosend signup uses the public website key fallback, never a secret key'
 	assert.equal(source.includes('nskey_live_'), false);
 	assert.match(source, /nitro:success/);
 	assert.match(source, /\/links\/thanks\//);
+	assert.match(source, /method="post"/);
+	assert.match(source, /data-signup-unavailable/);
+	assert.match(source, /event\.preventDefault\(\)/);
 });
 
 test('site privacy page reads the contact address from SITE_EMAIL', async () => {

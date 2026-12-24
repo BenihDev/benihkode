@@ -34,6 +34,19 @@ test('links page shows the Shorts profile, freebie form, and curated tools', asy
   }
 });
 
+test('signup does not put contact details in the URL when Nitrosend is unavailable', async ({ page }) => {
+  await page.route('https://api.nitrosend.com/nitrosend-forms.js', (route) => route.abort());
+  await page.goto('/links/');
+
+  const form = page.locator('form[data-nitro-form]');
+  await expect(form).toHaveAttribute('method', 'post');
+  await form.locator('input[name="email"]').fill('reader@example.com');
+  await form.locator('button[type="submit"]').click({ force: true });
+
+  await expect(page).toHaveURL(/\/links\/?$/);
+  await expect(page.locator('[data-signup-unavailable]')).toBeVisible();
+});
+
 test('thanks page is noindex and offers cheat sheet access', async ({ page }) => {
   await page.goto('/links/thanks/');
 

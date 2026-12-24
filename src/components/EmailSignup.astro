@@ -14,6 +14,7 @@ const publicKey = import.meta.env.PUBLIC_NITROSEND_WEBSITE_KEY || NITROSEND_WEBS
 
 <form
 	class="email-signup"
+	method="post"
 	data-nitro-form
 	data-list-id={NITROSEND_CHEAT_SHEET_LIST_ID}
 	data-redirect={redirectTo}
@@ -30,8 +31,11 @@ const publicKey = import.meta.env.PUBLIC_NITROSEND_WEBSITE_KEY || NITROSEND_WEBS
 	</div>
 	<!-- Honeypot: leave hidden, do not remove -->
 	<input type="text" name="company" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
-	<button type="submit">Send me the cheat sheet</button>
+	<button type="submit" disabled>Send me the cheat sheet</button>
 	<p data-nitro-message hidden></p>
+	<p class="email-signup-unavailable" data-signup-unavailable hidden>
+		Signup is temporarily unavailable. You can still <a href="/links/ai-cheat-sheet/">open the cheat sheet</a>.
+	</p>
 	<p class="email-signup-fallback" data-signup-fallback hidden>
 		You're in. <a href={redirectTo}>Open the cheat sheet now</a> if this page does not redirect.
 	</p>
@@ -39,6 +43,54 @@ const publicKey = import.meta.env.PUBLIC_NITROSEND_WEBSITE_KEY || NITROSEND_WEBS
 
 <script is:inline src="https://api.nitrosend.com/nitrosend-forms.js" data-public-key={publicKey} defer></script>
 <script is:inline>
+	(function () {
+		var form = document.querySelector('form[data-nitro-form]');
+		if (!form) return;
+		var button = form.querySelector('button[type="submit"]');
+		var unavailable = form.querySelector('[data-signup-unavailable]');
+		var script = document.querySelector('script[src="https://api.nitrosend.com/nitrosend-forms.js"]');
+
+		function handlerReady() {
+			return form.hasAttribute('data-nitro-state');
+		}
+
+		function showUnavailable() {
+			if (button) button.disabled = true;
+			if (unavailable) unavailable.removeAttribute('hidden');
+		}
+
+		function enableIfReady() {
+			if (!handlerReady()) return false;
+			if (button) button.disabled = false;
+			if (unavailable) unavailable.setAttribute('hidden', '');
+			return true;
+		}
+
+		form.addEventListener('submit', function (event) {
+			if (handlerReady()) return;
+			event.preventDefault();
+			showUnavailable();
+		});
+
+		if (script) {
+			script.addEventListener('error', showUnavailable);
+			script.addEventListener('load', function () {
+				var tries = 0;
+				var timer = setInterval(function () {
+					tries += 1;
+					if (enableIfReady() || tries > 40) {
+						clearInterval(timer);
+						if (!handlerReady()) showUnavailable();
+					}
+				}, 50);
+			});
+		}
+
+		if (!enableIfReady() && script && script.getAttribute('data-loaded') === 'true') {
+			showUnavailable();
+		}
+	})();
+
 	document.addEventListener('nitro:success', function (event) {
 		var form = event.target;
 		if (!form || !form.getAttribute) return;
@@ -108,12 +160,14 @@ const publicKey = import.meta.env.PUBLIC_NITROSEND_WEBSITE_KEY || NITROSEND_WEBS
 		cursor: wait;
 	}
 	.email-signup [data-nitro-message],
-	.email-signup-fallback {
+	.email-signup-fallback,
+	.email-signup-unavailable {
 		margin: 0;
 		font-size: 0.85rem;
 		color: var(--text-secondary);
 	}
-	.email-signup-fallback a {
+	.email-signup-fallback a,
+	.email-signup-unavailable a {
 		color: var(--accent);
 		text-decoration: underline;
 	}
