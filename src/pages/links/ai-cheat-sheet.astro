@@ -1,0 +1,196 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+	CHEAT_SHEET_CONCEPTS,
+	CHEAT_SHEET_PROMPTS,
+	CHEAT_SHEET_SUBTITLE,
+	CHEAT_SHEET_TITLE,
+} from '../../data/cheat-sheet';
+import { CHEAT_SHEET_PDF_HREF } from '../../consts';
+---
+
+<BaseLayout
+	title="AI Cheat Sheet — Benih Kode"
+	description="A 1-page AI cheat sheet: tokens, context windows, hallucinations, prompting basics, and 12 practical prompts."
+	breadcrumbs={[{ label: 'Links', path: '/links/' }, { label: 'AI Cheat Sheet' }]}
+>
+	<article class="cheat-sheet">
+		<header class="cheat-sheet-header">
+			<p class="section-label">Free resource</p>
+			<h1>{CHEAT_SHEET_TITLE}</h1>
+			<p class="cheat-sheet-sub">{CHEAT_SHEET_SUBTITLE}</p>
+			<div class="cheat-sheet-actions">
+				<a class="download-btn" href={CHEAT_SHEET_PDF_HREF} download>Download the 1-page PDF</a>
+				<button class="print-btn" type="button" onclick="window.print()">Print this page</button>
+			</div>
+		</header>
+
+		<section>
+			<h2>How modern AI actually works</h2>
+			<div class="concept-grid">
+				{CHEAT_SHEET_CONCEPTS.map((concept) => (
+					<section class="concept-card">
+						<h3>{concept.term}</h3>
+						<p>{concept.blurb}</p>
+					</section>
+				))}
+			</div>
+		</section>
+
+		<section>
+			<h2>12 practical prompts</h2>
+			<p class="prompt-intro">Copy a prompt, replace the brackets, and keep the constraints. Specific beats clever.</p>
+			<ol class="prompt-list">
+				{CHEAT_SHEET_PROMPTS.map((prompt) => (
+					<li>
+						<p class="prompt-meta"><span>{prompt.label}</span> {prompt.use}</p>
+						<pre><code>{prompt.text}</code></pre>
+					</li>
+				))}
+			</ol>
+		</section>
+
+		<p class="cheat-sheet-foot">
+			More 30-second explainers: <a href="/links/">benihkode.web.id/links</a>
+		</p>
+	</article>
+</BaseLayout>
+
+<style>
+	.cheat-sheet {
+		width: min(100% - 2rem, 46rem);
+		margin: 0 auto;
+		padding: 2.5rem 0 4rem;
+	}
+	.cheat-sheet-header h1 {
+		font-size: clamp(1.8rem, 5vw, 2.6rem);
+		margin-bottom: 0.4rem;
+	}
+	.cheat-sheet-sub {
+		margin-bottom: 1.1rem;
+	}
+	.cheat-sheet-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		margin-bottom: 2rem;
+	}
+	.download-btn,
+	.print-btn {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.8rem 1.1rem;
+		border-radius: var(--radius-sm);
+		font-family: 'JetBrains Mono', monospace;
+		font-size: 0.8rem;
+		text-decoration: none;
+		cursor: pointer;
+	}
+	.download-btn {
+		background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+		color: white;
+		border: 0;
+	}
+	.download-btn:hover {
+		color: white;
+	}
+	.print-btn {
+		background: var(--bg-secondary);
+		color: var(--text-primary);
+		border: 1px solid var(--border);
+	}
+	.cheat-sheet section {
+		padding: 0 0 2rem;
+	}
+	.cheat-sheet h2 {
+		font-size: 1.4rem;
+		margin: 0 0 1rem;
+	}
+	.concept-grid {
+		display: grid;
+		gap: 0.85rem;
+		margin-bottom: 2.25rem;
+	}
+	.concept-card {
+		padding: 1rem 1.1rem;
+		border: 1px solid var(--border);
+		border-radius: var(--radius-sm);
+		background: var(--bg-card);
+	}
+	.concept-card h3 {
+		margin-bottom: 0.35rem;
+	}
+	.concept-card p,
+	.prompt-intro {
+		margin: 0;
+		font-size: 0.95rem;
+	}
+	.prompt-intro {
+		margin-bottom: 1rem;
+	}
+	.prompt-list {
+		list-style: none;
+		padding: 0;
+		display: grid;
+		gap: 1rem;
+	}
+	.prompt-meta {
+		margin: 0 0 0.4rem;
+		font-size: 0.88rem;
+		color: var(--text-primary);
+	}
+	.prompt-meta span {
+		font-family: 'JetBrains Mono', monospace;
+		font-size: 0.7rem;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--accent);
+		margin-right: 0.4rem;
+	}
+	.prompt-list pre {
+		margin: 0;
+		white-space: pre-wrap;
+	}
+	.cheat-sheet-foot {
+		margin-top: 2rem;
+		font-size: 0.9rem;
+	}
+
+	@media (min-width: 720px) {
+		.concept-grid {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+
+	@media print {
+		:global(header),
+		:global(footer),
+		:global(.skip-link),
+		:global(.scroll-progress-container),
+		:global(.ambient-glow),
+		:global(.dot-pattern),
+		.cheat-sheet-actions,
+		.section-label {
+			display: none !important;
+		}
+		.cheat-sheet {
+			width: 100%;
+			padding: 0;
+		}
+		.concept-grid {
+			grid-template-columns: 1fr 1fr;
+			gap: 0.5rem;
+		}
+		.concept-card,
+		.prompt-list pre {
+			break-inside: avoid;
+		}
+		.prompt-list {
+			gap: 0.45rem;
+		}
+		.prompt-list pre {
+			padding: 0.45em 0.6em;
+			font-size: 0.72rem;
+		}
+	}
+</style>

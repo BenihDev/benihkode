@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CHEAT_SHEET_PDF_HREF } from '../../consts';
+---
+
+<BaseLayout
+	title="You're in — AI Cheat Sheet"
+	description="Thanks for subscribing. Open the AI cheat sheet now or download the 1-page PDF."
+	noindex={true}
+>
+	<section class="thanks-page">
+		<div class="thanks-shell">
+			<p class="section-label">You're subscribed</p>
+			<h1>Thanks — your cheat sheet is ready</h1>
+			<p>
+				The email can take a minute. You can open the cheat sheet now, or download the 1-page PDF and keep it nearby.
+			</p>
+			<div class="thanks-actions">
+				<a class="thanks-primary" href="/links/ai-cheat-sheet/">View the cheat sheet</a>
+				<a class="thanks-secondary" href={CHEAT_SHEET_PDF_HREF} download>Download the PDF</a>
+			</div>
+			<p class="thanks-back"><a href="/links/">Back to links</a></p>
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	.thanks-page {
+		padding: 3rem 0 4rem;
+	}
+	.thanks-shell {
+		width: min(100% - 2rem, 32rem);
+		margin: 0 auto;
+		text-align: center;
+	}
+	.thanks-shell .section-label {
+		justify-content: center;
+	}
+	.thanks-shell h1 {
+		font-size: clamp(1.7rem, 6vw, 2.3rem);
+		margin-bottom: 0.85rem;
+	}
+	.thanks-actions {
+		display: grid;
+		gap: 0.75rem;
+		margin: 1.5rem 0;
+	}
+	.thanks-primary,
+	.thanks-secondary {
+		display: inline-flex;
+		justify-content: center;
+		padding: 0.9rem 1.2rem;
+		border-radius: var(--radius-sm);
+		font-family: 'JetBrains Mono', monospace;
+		font-size: 0.82rem;
+		text-decoration: none;
+	}
+	.thanks-primary {
+		background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+		color: white;
+	}
+	.thanks-primary:hover {
+		color: white;
+	}
+	.thanks-secondary {
+		border: 1px solid var(--border);
+		background: var(--bg-secondary);
+		color: var(--text-primary);
+	}
+	.thanks-back a {
+		color: var(--text-secondary);
+	}
+</style>

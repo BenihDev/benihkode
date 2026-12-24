@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_EMAIL } from '../consts';
+
+const lastUpdated = 'December 24, 2026';
+---
+
+<BaseLayout
+	title="Privacy Policy — BenihKode"
+	description="How BenihKode handles email signups, analytics, and affiliate links on benihkode.web.id."
+	breadcrumbs={[{ label: 'Privacy' }]}
+>
+	<section class="privacy-page">
+		<div class="container">
+			<div class="privacy-content">
+				<h1>Privacy Policy</h1>
+				<p class="last-updated">Last updated: {lastUpdated}</p>
+				<p>
+					This policy covers the BenihKode website at benihkode.web.id, including the
+					<a href="/links/">/links</a> page. It is written in plain English so you can see what we collect and why.
+				</p>
+
+				<h2>Email signups</h2>
+				<p>
+					If you request the free AI cheat sheet, we collect the email address you submit and, if you add it, your first name.
+					Signups are processed by Nitrosend and stored on the “AI Cheat Sheet Subscribers” list for the BenihKode brand.
+				</p>
+				<p>
+					We use that information to send the cheat sheet and occasional notes about practical AI.
+					You can unsubscribe anytime from the link in those emails.
+				</p>
+
+				<h2>Analytics</h2>
+				<p>
+					This site uses Vercel Analytics to understand aggregate traffic, such as which pages are visited.
+					It does not use that data to sell personal profiles.
+				</p>
+
+				<h2>Affiliate links</h2>
+				<p>
+					Some outbound links, including tool cards on <a href="/links/">/links</a>, may be affiliate links.
+					If you buy or sign up through them, BenihKode may earn a commission at no extra cost to you.
+					Those destinations have their own privacy policies.
+				</p>
+
+				<h2>Contact</h2>
+				<p>
+					Questions about this policy: <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>.
+				</p>
+			</div>
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	.privacy-page {
+		padding-top: 4rem;
+	}
+	.privacy-content {
+		max-width: 680px;
+		line-height: 1.8;
+	}
+	h1 {
+		margin-bottom: 0.35rem;
+	}
+	.last-updated {
+		font-family: 'JetBrains Mono', monospace;
+		font-size: 0.75rem;
+		color: var(--text-secondary);
+		margin-bottom: 1.5rem;
+	}
+	h2 {
+		margin-top: 2rem;
+		margin-bottom: 0.75rem;
+		font-size: 1.3rem;
+	}
+	.privacy-content a {
+		color: var(--accent);
+		text-decoration: underline;
+	}
+</style>

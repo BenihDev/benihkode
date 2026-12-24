@@ -1,0 +1,29 @@
+---
+// Static outbound stub: /go/<slug>/ forwards to the curated tool URL.
+// Same pattern as src/pages/tools/gitprune.astro — meta refresh, noindex,
+// and a clickable fallback if the refresh is blocked.
+import { AI_TOOLS } from '../../data/ai-tools';
+
+export function getStaticPaths() {
+	return AI_TOOLS.map((tool) => ({
+		params: { slug: tool.slug },
+		props: { tool },
+	}));
+}
+
+const { tool } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="robots" content="noindex, nofollow" />
+		<meta http-equiv="refresh" content={`0; url=${tool.url}`} />
+		<link rel="canonical" href={tool.url} />
+		<title>{tool.name} — Benih Kode</title>
+	</head>
+	<body>
+		<p>Continue to <a href={tool.url} rel="sponsored nofollow noopener">{tool.name}</a>.</p>
+	</body>
+</html>

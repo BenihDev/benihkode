@@ -1,0 +1,71 @@
+---
+import { goHref, type AiTool } from '../data/ai-tools';
+
+interface Props {
+	tool: AiTool;
+}
+
+const { tool } = Astro.props;
+---
+
+<article class="ai-tool-card">
+	<div class="ai-tool-card-copy">
+		<p class="ai-tool-category">{tool.category}</p>
+		<h3>{tool.name}</h3>
+		<p class="ai-tool-tagline">{tool.tagline}</p>
+	</div>
+	<a
+		class="ai-tool-cta"
+		href={goHref(tool.slug)}
+		rel="sponsored nofollow noopener"
+		target="_blank"
+	>
+		Open {tool.name}
+	</a>
+</article>
+
+<style>
+	.ai-tool-card {
+		display: grid;
+		gap: 0.9rem;
+		padding: 1.1rem 1.15rem;
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		background: var(--bg-card);
+	}
+	.ai-tool-category {
+		margin: 0 0 0.3rem;
+		font-family: 'JetBrains Mono', monospace;
+		font-size: 0.68rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--accent);
+	}
+	.ai-tool-card h3 {
+		margin: 0 0 0.35rem;
+		font-size: 1.05rem;
+	}
+	.ai-tool-tagline {
+		margin: 0;
+		font-size: 0.9rem;
+		color: var(--text-secondary);
+	}
+	.ai-tool-cta {
+		display: inline-flex;
+		justify-content: center;
+		align-items: center;
+		padding: 0.7rem 1rem;
+		border-radius: var(--radius-sm);
+		border: 1px solid var(--border);
+		background: var(--bg-secondary);
+		color: var(--text-primary);
+		font-family: 'JetBrains Mono', monospace;
+		font-size: 0.78rem;
+		text-decoration: none;
+	}
+	.ai-tool-cta:hover {
+		border-color: var(--accent);
+		color: var(--accent);
+		background: var(--accent-glow);
+	}
+</style>

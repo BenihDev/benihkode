@@ -1,13 +1,12 @@
 import { test, expect } from '@playwright/test';
 
-// Gas Flow Calculator (ticket #89) adopts the shared App landing pattern set
-// by the PocketBudget ticket: the page opens with the field-driven hero —
-// identity, tech stack, actions, Support / Privacy Policy links. This entry
-// is distributed but carries no `url` field, so the hero correctly renders no
-// store call-to-action: the pattern keeps an unreleased entry from implying a
-// release. Its privacy policy is the hand-written page.
+// Gas Flow Calculator adopts the shared App landing pattern: the page opens
+// with the field-driven hero — identity, tech stack, actions, Support /
+// Privacy Policy links. The entry is distributed and now carries a Play Store
+// `url`, so the hero renders the store call-to-action. Its privacy policy is
+// the hand-written page.
 
-test('Gas Flow Calculator landing presents the App without a store call-to-action', async ({ page }) => {
+test('Gas Flow Calculator landing presents the App with a store call-to-action', async ({ page }) => {
   await page.goto('/apps/gas-flow-calculator');
 
   await expect(page).toHaveTitle(/Gas Flow Calculator — BenihKode Portfolio/);
@@ -26,10 +25,10 @@ test('Gas Flow Calculator landing presents the App without a store call-to-actio
   await expect(page.getByText('Dart', { exact: true })).toBeVisible();
   await expect(page.getByText('Android', { exact: true })).toBeVisible();
 
-  // Distributed but no `url` field: no store CTA renders, and no secondary
-  // links either (no githubUrl / npmPackage on the entry)
   const main = page.locator('#main-content');
-  await expect(main.getByRole('link', { name: /Get the App/ })).toHaveCount(0);
+  const storeLink = main.getByRole('link', { name: /Get the App/ });
+  await expect(storeLink).toBeVisible();
+  await expect(storeLink).toHaveAttribute('href', 'https://play.google.com/store/apps/details?id=id.fanioz.gasflowcalc');
   await expect(main.getByRole('link', { name: 'GitHub' })).toHaveCount(0);
   await expect(main.getByRole('link', { name: 'npm' })).toHaveCount(0);
 });
