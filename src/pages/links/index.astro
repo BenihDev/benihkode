@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EmailSignup from '../../components/EmailSignup.astro';
+import AiToolCard from '../../components/AiToolCard.astro';
+import { AI_TOOLS } from '../../data/ai-tools';
+import { SOCIAL_LINKS } from '../../consts';
+---
+
+<BaseLayout
+	title="Links — Benih Kode"
+	description="Benih Kode — AI Explained in 30 Seconds. Subscribe on YouTube, grab the free AI cheat sheet, and browse the AI tools I use."
+	breadcrumbs={[{ label: 'Links' }]}
+>
+	<section class="links-page">
+		<div class="links-shell">
+			<header class="links-profile">
+				<p class="section-label">YouTube Shorts</p>
+				<h1>Benih Kode — AI Explained in 30 Seconds</h1>
+				<p class="links-tagline">
+					Bite-sized explainers for people who want to use AI with a clear head — tokens, prompts, tools, and the habits that keep answers honest.
+				</p>
+				<a class="subscribe-cta" href={SOCIAL_LINKS.youtube} target="_blank" rel="noopener noreferrer">
+					Subscribe on YouTube
+				</a>
+			</header>
+
+			<section class="freebie-card" aria-labelledby="freebie-heading">
+				<p class="freebie-kicker">Freebie</p>
+				<h2 id="freebie-heading">Free: 1-Page AI Cheat Sheet + Practical Prompts</h2>
+				<p>
+					A one-page primer on how modern AI actually works, plus copy-paste prompts for learning, coding, writing, and research.
+				</p>
+				<EmailSignup />
+				<p class="privacy-note">
+					We'll email the cheat sheet and occasional notes on practical AI. Unsubscribe anytime.
+					Read the <a href="/privacy/">privacy policy</a>.
+				</p>
+			</section>
+
+			<section class="tools-section" aria-labelledby="tools-heading">
+				<h2 id="tools-heading">AI Tools I Use &amp; Recommend</h2>
+				<p class="affiliate-disclosure">
+					Disclosure: some links may be affiliate links. If you sign up through them, Benih Kode may earn a commission at no extra cost to you. Cards currently open each tool's official site.
+				</p>
+				<div class="tools-list">
+					{AI_TOOLS.map((tool) => <AiToolCard tool={tool} />)}
+				</div>
+			</section>
+
+			<nav class="cross-promo" aria-label="More from Benih Kode">
+				<a href="/tools/">Developer Tools</a>
+				<a href="/blog/">Journal</a>
+			</nav>
+
+			<p class="links-footer-note">
+				Affiliate disclosure: outbound tool links may earn a commission.
+				<a href="/privacy/">Privacy policy</a>
+			</p>
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	.links-page {
+		padding: 2.5rem 0 4rem;
+	}
+	.links-shell {
+		width: min(100% - 2rem, 32rem);
+		margin: 0 auto;
+		display: grid;
+		gap: 1.5rem;
+	}
+	.links-profile {
+		text-align: center;
+	}
+	.links-profile .section-label {
+		justify-content: center;
+	}
+	.links-profile h1 {
+		font-size: clamp(1.7rem, 6vw, 2.3rem);
+		margin-bottom: 0.75rem;
+	}
+	.links-tagline {
+		margin: 0 auto 1.25rem;
+		max-width: 28rem;
+	}
+	.subscribe-cta {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: 0.85rem 1.4rem;
+		border-radius: var(--radius-sm);
+		background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+		color: white;
+		font-family: 'JetBrains Mono', monospace;
+		font-size: 0.82rem;
+		text-decoration: none;
+		box-shadow: 0 4px 16px rgba(255, 107, 44, 0.3);
+	}
+	.subscribe-cta:hover {
+		color: white;
+		transform: translateY(-1px);
+	}
+	.freebie-card,
+	.tools-section {
+		padding: 1.25rem;
+		border: 1px solid var(--glass-border);
+		border-radius: var(--radius);
+		background: var(--glass);
+	}
+	.freebie-kicker {
+		margin: 0 0 0.4rem;
+		font-family: 'JetBrains Mono', monospace;
+		font-size: 0.7rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--accent);
+	}
+	.freebie-card h2,
+	.tools-section h2 {
+		font-size: 1.25rem;
+		margin-bottom: 0.6rem;
+	}
+	.privacy-note,
+	.affiliate-disclosure,
+	.links-footer-note {
+		font-size: 0.8rem;
+		color: var(--text-secondary);
+	}
+	.privacy-note {
+		margin: 0.9rem 0 0;
+	}
+	.privacy-note a,
+	.links-footer-note a {
+		color: var(--accent);
+		text-decoration: underline;
+	}
+	.affiliate-disclosure {
+		margin-bottom: 1rem;
+	}
+	.tools-list {
+		display: grid;
+		gap: 0.85rem;
+	}
+	.cross-promo {
+		display: flex;
+		justify-content: center;
+		gap: 1.25rem;
+		font-size: 0.88rem;
+	}
+	.cross-promo a {
+		color: var(--text-secondary);
+	}
+	.links-footer-note {
+		text-align: center;
+		margin: 0;
+	}
+</style>

@@ -97,7 +97,9 @@ export default defineConfig({
       filter: (page) =>
         !page.includes('/feed.json') &&
         !page.includes('/rss.xml') &&
-        !page.includes('/llms'),
+        !page.includes('/llms') &&
+        !page.includes('/go/') &&
+        !page.includes('/links/thanks'),
     }),
   ],
   adapter: vercel(),

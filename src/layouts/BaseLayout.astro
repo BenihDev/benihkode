@@ -20,9 +20,11 @@ interface Props {
 	jsonLd?: Record<string, unknown>[];
 	/** Breadcrumb trail following the Ideas → Portfolio → Journal section order. */
 	breadcrumbs?: Crumb[];
+	/** Keep thank-you and similar utility pages out of search indexes. */
+	noindex?: boolean;
 }
 
-const { title, description, jsonLd = [], breadcrumbs } = Astro.props;
+const { title, description, jsonLd = [], breadcrumbs, noindex = false } = Astro.props;
 
 // Site-wide graph: Organization + WebSite + this page's WebPage node (BEN-4).
 // The WebPage node shares one @id namespace with articleSchema.mainEntityOfPage.
@@ -43,7 +45,7 @@ const jsonLdAll: Record<string, unknown>[] = [schema, ...(breadcrumbs ? [breadcr
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={title} description={description} jsonLd={jsonLdAll} />
+		<BaseHead title={title} description={description} jsonLd={jsonLdAll} noindex={noindex} />
 		<Analytics />
 	</head>
 	<body>
